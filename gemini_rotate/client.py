@@ -166,37 +166,57 @@ def _calculate_gemini_cost(model: str, input_tokens: int, output_tokens: int) ->
     """
     model_lower = model.lower()
 
-    # 1. gemini-3.5-flash
-    if "gemini-3.5-flash" in model_lower:
+    # 1. gemini-helium
+    if "gemini-helium" in model_lower:
+        input_rate = 1.50 / 1_000_000
+        output_rate = 7.50 / 1_000_000
+
+    # 2. gemini-4-hydrogen
+    elif "gemini-4-hydrogen" in model_lower:
+        input_rate = 1.50 / 1_000_000
+        output_rate = 7.50 / 1_000_000
+
+    # 3. gemini-3.8-flash (introductory rate through Dec 31, 2026; standard $1.50 / $7.50 from Jan 1, 2027)
+    elif "gemini-3.8-flash" in model_lower:
+        input_rate = 0.75 / 1_000_000
+        output_rate = 3.75 / 1_000_000
+
+    # 4. gemini-3.5-flash-lite (must be matched before gemini-3.5-flash)
+    elif "gemini-3.5-flash-lite" in model_lower:
+        input_rate = 0.30 / 1_000_000
+        output_rate = 2.50 / 1_000_000
+
+    # 5. gemini-3.5-flash
+    elif "gemini-3.5-flash" in model_lower and "lite" not in model_lower:
         input_rate = 1.50 / 1_000_000
         output_rate = 9.00 / 1_000_000
 
-    # 2. gemini-3.1-flash-lite
+    # 6. gemini-3.1-flash-lite
     elif "gemini-3.1-flash-lite" in model_lower:
         input_rate = 0.25 / 1_000_000
         output_rate = 1.50 / 1_000_000
 
-    # 3. gemini-3-flash-preview
+    # 7. gemini-3-flash-preview
     elif "gemini-3-flash-preview" in model_lower:
         input_rate = 0.50 / 1_000_000
         output_rate = 3.00 / 1_000_000
 
-    # 4. gemini-2.5-flash
+    # 8. gemini-2.5-flash
     elif "gemini-2.5-flash" in model_lower and "lite" not in model_lower:
         input_rate = 0.30 / 1_000_000
         output_rate = 2.50 / 1_000_000
 
-    # 5. gemini-2.5-flash-lite
+    # 9. gemini-2.5-flash-lite
     elif "gemini-2.5-flash-lite" in model_lower:
         input_rate = 0.10 / 1_000_000
         output_rate = 0.40 / 1_000_000
 
-    # 6. gemma-4-26b-a4b-it
+    # 10. gemma-4-26b-a4b-it
     elif "gemma-4-26b-a4b-it" in model_lower:
         input_rate = 0.0
         output_rate = 0.0
 
-    # 7. gemma-4-31b-it
+    # 11. gemma-4-31b-it
     elif "gemma-4-31b-it" in model_lower:
         input_rate = 0.0
         output_rate = 0.0

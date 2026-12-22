@@ -39,6 +39,10 @@ def get_gemini_models() -> list[str]:
     If not found, returns the user-defined default list.
     """
     default_models = [
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.5-flash-lite",
         "gemini-3.5-flash",
         "gemini-3.1-flash-lite",
         "gemini-3-flash-preview",

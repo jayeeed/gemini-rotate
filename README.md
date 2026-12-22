@@ -251,10 +251,12 @@ LANGCHAIN_PROJECT="gemini-rotate"
 You can customize the order in which models are attempted by setting `GEMINI_MODELS` in `.env` as shown above. The string MUST be a valid JSON array. The library processes models in **Primary -> Secondary** pairs.
 
 **Default Behavior (if GEMINI_MODELS is not set):**
-1.  `gemini-3.5-flash` -> `gemini-3.1-flash-lite`
-2.  `gemini-3-flash-preview` -> `gemini-2.5-flash`
-3.  `gemini-2.5-flash-lite` -> `gemma-4-26b-a4b-it`
-4.  `gemma-4-31b-it` (no secondary fallback)
+1.  `gemini-helium` -> `gemini-4-hydrogen`
+2.  `gemini-3.8-flash` -> `gemini-3.5-flash-lite`
+3.  `gemini-3.5-flash` -> `gemini-3.1-flash-lite`
+4.  `gemini-3-flash-preview` -> `gemini-2.5-flash`
+5.  `gemini-2.5-flash-lite` -> `gemma-4-26b-a4b-it`
+6.  `gemma-4-31b-it` (no secondary fallback)
 
 **Custom Configuration:**
 ```env
